@@ -1,0 +1,12 @@
+schema: "classroom50/repo-config/v1"
+classroom: "edb1-2026-2"
+assignment: "projeto-algoritmos-de-busca"
+owner:
+  username: "Gabrielrc11"
+  id: 114671466
+  accepted_at: "2026-09-10T11:20:25Z"
+source:
+  owner: "selan-active-classes"
+  owner_id: 83971459
+  repo: "project_search_algoritmos"
+  branch: "main"
