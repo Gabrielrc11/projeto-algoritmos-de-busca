@@ -29,31 +29,57 @@ int main() {
 
       sa::value_type target = -1;
       std::string algorithm;
-      auto start = std::chrono::steady_clock::now();
+
+      std::chrono::time_point<std::chrono::steady_clock> start;
+      std::chrono::time_point<std::chrono::steady_clock> end;
 
       if (i == 0) {
         algorithm = "linear_search";
-        sa::lsearch(vec.data(), vec.data() + vec.size(), target);
+        start = std::chrono::steady_clock::now();
+        for (sa::value_type reps = 0; reps < 10000; ++reps) {
+          sa::lsearch(vec.data(), vec.data() + vec.size(), target);
+        }
+        end = std::chrono::steady_clock::now();
       } else if (i == 1) {
         algorithm = "binary_search";
-        sa::bsearch(vec.data(), vec.data() + vec.size(), target);
+        start = std::chrono::steady_clock::now();
+        for (sa::value_type reps = 0; reps < 10000; ++reps) {
+          sa::bsearch(vec.data(), vec.data() + vec.size(), target);
+        }
+        end = std::chrono::steady_clock::now();
       } else if (i == 2) {
         algorithm = "binary_search_recursive";
-        sa::bsearch_rec(vec.data(), vec.data() + vec.size(), target);
+        start = std::chrono::steady_clock::now();
+        for (sa::value_type reps = 0; reps < 10000; ++reps) {
+          sa::bsearch_rec(vec.data(), vec.data() + vec.size(), target);
+        }
+        end = std::chrono::steady_clock::now();
       } else if (i == 3) {
         algorithm = "upper_bound";
-        sa::ubound(vec.data(), vec.data() + vec.size(), target);
+        start = std::chrono::steady_clock::now();
+        for (sa::value_type reps = 0; reps < 10000; ++reps) {
+          sa::ubound(vec.data(), vec.data() + vec.size(), target);
+        }
+        end = std::chrono::steady_clock::now();
       } else if (i == 4) {
         algorithm = "lower_bound";
-        sa::lbound(vec.data(), vec.data() + vec.size(), target);
+        start = std::chrono::steady_clock::now();
+        for (sa::value_type reps = 0; reps < 10000; ++reps) {
+          sa::lbound(vec.data(), vec.data() + vec.size(), target);
+        }
+        end = std::chrono::steady_clock::now();
       } else {
         algorithm = "tree_search";
-        sa::tsearch(vec.data(), vec.data() + vec.size(), target);
+        start = std::chrono::steady_clock::now();
+        for (sa::value_type reps = 0; reps < 10000; ++reps) {
+          sa::tsearch(vec.data(), vec.data() + vec.size(), target);
+        }
+        end = std::chrono::steady_clock::now();
       }
 
-      std::chrono::time_point<std::chrono::steady_clock> end = std::chrono::steady_clock::now();
       std::chrono::duration<double> diff = end - start;
-      const double ms = std::chrono::duration<double, std::milli>(diff).count();
+      const double total_ms = std::chrono::duration<double, std::milli>(diff).count();
+      const double ms = total_ms / 10000;
       timing_file << size << '\t' << algorithm << '\t' << ms << '\n';
       timing_file.flush();
     }
