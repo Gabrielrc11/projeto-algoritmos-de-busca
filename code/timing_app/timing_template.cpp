@@ -69,7 +69,7 @@ int main() {
         }
         end = std::chrono::steady_clock::now();
       } else {
-        algorithm = "tree_search";
+        algorithm = "ternary_search";
         start = std::chrono::steady_clock::now();
         for (sa::value_type reps = 0; reps < 10000; ++reps) {
           sa::tsearch(vec.data(), vec.data() + vec.size(), target);
