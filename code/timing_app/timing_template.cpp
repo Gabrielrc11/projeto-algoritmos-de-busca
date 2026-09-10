@@ -7,46 +7,51 @@
 
 #include <chrono>
 #include <iostream>
+#include <vector>
+#include "searching.hpp"
 
 int main() {
+  for (size_t size = 1000; size <= 10000000; size += 200000) {
+    std::cout << ">>> Size: " << size << " <<<\n";
+    std::vector<sa::value_type> vec(size);
 
-  std::cout
-      << ">>> STARTING computation that needs timing, please WAIT.... <<<\n";
-  auto start = std::chrono::steady_clock::now();
-  //================================================================================
+    for (sa::value_type i = 0; i < size; ++i) {
+      vec[i] = i;
+    }
 
-  // >>>>>>>>  Put the code that needs timing here  <<<<<<<<<<<< //
-  typedef int test_t; // The testing type for increment.
-  int a{1};
-  for (test_t i = std::numeric_limits<test_t>::min();
-       i < std::numeric_limits<test_t>::max(); ++i)
-    // for ( unsigned long long j{0} ; j < std::numeric_limits<unsigned long
-    // long>::max() ; ++j ) for ( unsigned long long j{0} ; j <
-    // std::numeric_limits<unsigned long long>::max() ; ++j )
-    a *= 2;
+    sa::value_type target = -1;
 
-  //================================================================================
-  std::chrono::time_point<std::chrono::steady_clock> end =
-      std::chrono::steady_clock::now();
-  std::cout << ">>> ENDING computation that needs timing <<<\n";
+    std::cout
+        << ">>> STARTING computation that needs timing, please WAIT.... <<<\n";
+    auto start = std::chrono::steady_clock::now();
+    //================================================================================
 
-  // Store the time difference between start and end
-  //  auto diff = end - start;
-  std::chrono::duration<double> diff = end - start;
+    // >>>>>>>>  Put the code that needs timing here  <<<<<<<<<<<< //
+    sa::value_type *result = sa::bsearch(vec.data(), vec.data() + vec.size(), target);
 
-  // Milliseconds (10^-3)
-  std::cout << "\t\t>>> "
-            << std::chrono::duration<double, std::milli>(diff).count() << " ms"
-            << std::endl;
+    //================================================================================
+    std::chrono::time_point<std::chrono::steady_clock> end =
+        std::chrono::steady_clock::now();
+    std::cout << ">>> ENDING computation that needs timing <<<\n";
 
-  // Nanoseconds (10^-9)
-  std::cout << "\t\t>>> "
-            << std::chrono::duration<double, std::nano>(diff).count() << " ns"
-            << std::endl;
+    // Store the time difference between start and end
+    //  auto diff = end - start;
+    std::chrono::duration<double> diff = end - start;
 
-  // Seconds
-  auto diff_sec = std::chrono::duration_cast<std::chrono::seconds>(diff);
-  std::cout << "\t\t>>> " << diff_sec.count() << " s" << std::endl;
+    // Milliseconds (10^-3)
+    std::cout << "\t\t>>> "
+              << std::chrono::duration<double, std::milli>(diff).count() << " ms"
+              << std::endl;
+
+    // Nanoseconds (10^-9)
+    std::cout << "\t\t>>> "
+              << std::chrono::duration<double, std::nano>(diff).count() << " ns"
+              << std::endl;
+
+    // Seconds
+    auto diff_sec = std::chrono::duration_cast<std::chrono::seconds>(diff);
+    std::cout << "\t\t>>> " << diff_sec.count() << " s" << std::endl;
+  }
 
   return EXIT_SUCCESS;
 }
